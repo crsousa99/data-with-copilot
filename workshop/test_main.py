@@ -7,12 +7,15 @@ def test_drop_notes_column_dropped():
     # Create a sample DataFrame with 'notes' column
     df = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6], 'notes': ['note1', 'note2', 'note3']})
 
-    # Call the drop_notes function
-    main.drop_notes(df)
+    # Call the drop_notes function (não modifica in-place)
+    result = main.drop_notes(df)
     
-    # Assert that 'notes' column is dropped
-    columns = df.columns.to_list()
+    # Assert that 'notes' column is dropped no resultado
+    columns = result.columns.to_list()
     assert columns == ['A', 'B']
+
+    # (extra) validar que o original permanece intacto
+    assert 'notes' in df.columns
     
     
 def test_drop_notes_columns_present():
